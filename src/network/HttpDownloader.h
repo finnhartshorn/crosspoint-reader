@@ -93,6 +93,14 @@ class HttpDownloader {
                        int* statusOut = nullptr);
 
   /**
+   * Send a JSON body with any method (e.g. PUT) and collect the response body
+   * (any status), capped at a few KB. `bearer`, when non-empty, is sent as
+   * "Authorization: Bearer <token>". Returns true when the status is 2xx.
+   */
+  static bool sendJson(const char* method, const std::string& url, const std::string& body, const std::string& bearer,
+                       std::string& outResponse, int* statusOut = nullptr);
+
+  /**
    * Download a file to the SD card with optional credentials. `headers` are
    * added to the request (e.g. a Bearer Authorization), alongside any Basic
    * auth derived from username/password.
